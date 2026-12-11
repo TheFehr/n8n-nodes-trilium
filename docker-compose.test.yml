@@ -8,3 +8,19 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  # Not started by `test:up`: scripts/full-test.sh runs it as one-off processes, because
+  # `n8n execute` cannot share a container with a running n8n server.
+  n8n:
+    image: n8nio/n8n:2.50.9
+    environment:
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+      - N8N_TASK_BROKER_PORT=5680
+    volumes:
+      - .:/home/node/custom-nodes
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - trilium
+
+volumes:
+  n8n_data:

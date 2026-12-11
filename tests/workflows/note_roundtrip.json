@@ -1,0 +1,75 @@
+{
+  "id": "1",
+  "name": "Trilium Note Roundtrip",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "t",
+      "name": "Manual trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [100, 100]
+    },
+    {
+      "parameters": {
+        "resource": "note",
+        "operation": "create",
+        "parentNoteId": "root",
+        "title": "Pipeline note",
+        "type": "text",
+        "content": "<p>from n8n</p>"
+      },
+      "id": "c",
+      "name": "Create the note",
+      "type": "n8n-nodes-trilium.trilium",
+      "typeVersion": 1,
+      "position": [320, 100],
+      "credentials": { "triliumApi": { "id": "trilium-cred-id" } }
+    },
+    {
+      "parameters": {
+        "resource": "note",
+        "operation": "get",
+        "noteId": "={{ $json.note.noteId }}",
+        "includeContent": true
+      },
+      "id": "g",
+      "name": "Get the note",
+      "type": "n8n-nodes-trilium.trilium",
+      "typeVersion": 1,
+      "position": [540, 100],
+      "credentials": { "triliumApi": { "id": "trilium-cred-id" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "const note = $input.first().json;\nif (note.title !== 'Pipeline note') throw new Error('wrong title: ' + note.title);\nif (note.content !== '<p>from n8n</p>') throw new Error('wrong content: ' + note.content);\nreturn [{ json: { noteId: note.noteId, verified: 'note roundtrip' } }];"
+      },
+      "id": "a",
+      "name": "Assert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 100]
+    },
+    {
+      "parameters": {
+        "resource": "note",
+        "operation": "delete",
+        "noteId": "={{ $json.noteId }}"
+      },
+      "id": "d",
+      "name": "Delete the note",
+      "type": "n8n-nodes-trilium.trilium",
+      "typeVersion": 1,
+      "position": [980, 100],
+      "credentials": { "triliumApi": { "id": "trilium-cred-id" } }
+    }
+  ],
+  "connections": {
+    "Manual trigger": { "main": [[{ "node": "Create the note", "type": "main", "index": 0 }]] },
+    "Create the note": { "main": [[{ "node": "Get the note", "type": "main", "index": 0 }]] },
+    "Get the note": { "main": [[{ "node": "Assert", "type": "main", "index": 0 }]] },
+    "Assert": { "main": [[{ "node": "Delete the note", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}

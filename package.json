@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-trilium",
-  "version": "0.1.0",
+  "version": "0.108.0",
   "description": "Interact with your Trilium Notes instance through ETAPI",
   "keywords": [
     "n8n-community-node-package"
@@ -30,7 +30,8 @@
     "release": "n8n-node release",
     "test:up": "docker compose -f docker-compose.test.yml up -d --wait trilium",
     "test:down": "docker compose -f docker-compose.test.yml down -v",
-    "test:integration": "vitest run --project integration"
+    "test:integration": "vitest run --project integration",
+    "test:pipeline": "bash scripts/full-test.sh"
   },
   "n8n": {
     "n8nNodesApiVersion": 1,
@@ -48,5 +49,34 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "triliumVersion": "0.108.1",
+  "n8nWorkflowVersion": "2.50.8",
+  "n8nNodeTooling": {
+    "upstream": {
+      "name": "Trilium",
+      "source": {
+        "type": "github",
+        "repo": "TriliumNext/Trilium"
+      },
+      "track": {
+        "type": "field",
+        "name": "triliumVersion"
+      },
+      "majorOffset": 0
+    },
+    "readme": "Last tested with n8n {n8n} and Trilium {upstream}.",
+    "pins": {
+      "trilium-image": {
+        "file": "docker-compose.test.yml",
+        "template": "image: ghcr.io/triliumnext/trilium:v{version}",
+        "from": "upstream"
+      },
+      "n8n-image": {
+        "file": "docker-compose.test.yml",
+        "template": "image: n8nio/n8n:{version}",
+        "from": "n8n"
+      }
+    }
   }
 }

@@ -6,3 +6,5 @@ tmp
 npm-debug.log*
 .claude/worktrees/
 .claude/settings.local.json
+workflow_output.txt
+tests/workflows/credentials.json

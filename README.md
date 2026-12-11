@@ -6,6 +6,19 @@ n8n community node for [Trilium Notes](https://github.com/TriliumNext/Trilium), 
 
 Create an ETAPI token in Trilium under **Options > ETAPI**. Enter the server URL (a trailing `/etapi` is accepted) and the token.
 
+## Compatibility
+
+<!-- n8n-node-tooling:compatibility -->
+Last tested with n8n 2.50.9 and Trilium 0.108.1.
+<!-- /n8n-node-tooling:compatibility -->
+
+## Versioning
+
+The package version mirrors the Trilium it was last tested with: `major.minor` is Trilium's, so `0.108.x` goes with Trilium `0.108`. The patch number is this package's own counter.
+
+- Every change to the node, **including breaking ones**, only bumps the patch. Breaking changes are called out in the release notes, not in the version number. Read the notes before updating.
+- When Trilium's major or minor version changes, the next release is `<major>.<minor>.0`, after the nightly compatibility check has passed against the new Trilium.
+
 ## Operations
 
 | Resource  | Operations |
