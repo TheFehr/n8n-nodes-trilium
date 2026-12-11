@@ -1,0 +1,20 @@
+{
+    "node": "n8n-nodes-trilium.trilium",
+    "nodeVersion": "1.0",
+    "codexVersion": "1.0",
+    "categories": [
+        "Miscellaneous"
+    ],
+    "resources": {
+        "credentialDocumentation": [
+            {
+                "url": "https://docs.triliumnotes.org/user-guide/advanced-usage/etapi"
+            }
+        ],
+        "primaryDocumentation": [
+            {
+                "url": "https://docs.triliumnotes.org/user-guide/advanced-usage/etapi"
+            }
+        ]
+    }
+}

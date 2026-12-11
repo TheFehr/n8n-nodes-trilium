@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-trilium",
+  "version": "0.1.0",
+  "description": "Interact with your Trilium Notes instance through ETAPI",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/TheFehr/n8n-nodes-trilium#readme",
+  "author": {
+    "name": "Philipp Fehr",
+    "email": "philipp@thefehr.me"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheFehr/n8n-nodes-trilium.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "vitest --project unit",
+    "test:run": "vitest run --project unit",
+    "prepublishOnly": "n8n-node prerelease",
+    "release": "n8n-node release",
+    "test:up": "docker compose -f docker-compose.test.yml up -d --wait trilium",
+    "test:down": "docker compose -f docker-compose.test.yml down -v",
+    "test:integration": "vitest run --project integration"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/TriliumApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Trilium/Trilium.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
