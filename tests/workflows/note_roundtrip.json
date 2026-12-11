@@ -21,7 +21,7 @@
       },
       "id": "c",
       "name": "Create the note",
-      "type": "n8n-nodes-trilium.trilium",
+      "type": "n8n-nodes-triliumnext.trilium",
       "typeVersion": 1,
       "position": [320, 100],
       "credentials": { "triliumApi": { "id": "trilium-cred-id" } }
@@ -35,7 +35,7 @@
       },
       "id": "g",
       "name": "Get the note",
-      "type": "n8n-nodes-trilium.trilium",
+      "type": "n8n-nodes-triliumnext.trilium",
       "typeVersion": 1,
       "position": [540, 100],
       "credentials": { "triliumApi": { "id": "trilium-cred-id" } }
@@ -58,7 +58,7 @@
       },
       "id": "d",
       "name": "Delete the note",
-      "type": "n8n-nodes-trilium.trilium",
+      "type": "n8n-nodes-triliumnext.trilium",
       "typeVersion": 1,
       "position": [980, 100],
       "credentials": { "triliumApi": { "id": "trilium-cred-id" } }

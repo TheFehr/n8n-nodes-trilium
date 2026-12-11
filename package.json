@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-trilium",
+  "name": "n8n-nodes-triliumnext",
   "version": "0.108.0",
   "description": "Interact with your Trilium Notes instance through ETAPI",
   "keywords": [

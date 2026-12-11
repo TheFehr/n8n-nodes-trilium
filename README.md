@@ -1,4 +1,4 @@
-# n8n-nodes-trilium
+# n8n-nodes-triliumnext
 
 n8n community node for [Trilium Notes](https://github.com/TriliumNext/Trilium), using ETAPI.
 
