@@ -55,7 +55,7 @@
     "n8n-workflow": "*"
   },
   "triliumVersion": "0.108.1",
-  "n8nWorkflowVersion": "2.50.13",
+  "n8nWorkflowVersion": "2.50.14",
   "n8nNodeTooling": {
     "upstream": {
       "name": "Trilium",
