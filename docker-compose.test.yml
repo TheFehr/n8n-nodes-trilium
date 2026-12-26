@@ -1,6 +1,6 @@
 services:
   trilium:
-    image: ghcr.io/triliumnext/trilium:v0.108.1
+    image: ghcr.io/triliumnext/trilium:v0.109.0
     ports:
       - "18080:8080"
     healthcheck:
