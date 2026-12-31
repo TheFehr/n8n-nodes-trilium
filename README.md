@@ -9,7 +9,7 @@ Create an ETAPI token in Trilium under **Options > ETAPI**. Enter the server URL
 ## Compatibility
 
 <!-- n8n-node-tooling:compatibility -->
-Last tested with n8n 2.50.20 and Trilium 0.109.0.
+Last tested with n8n 2.50.23 and Trilium 0.109.0.
 <!-- /n8n-node-tooling:compatibility -->
 
 ## Versioning
